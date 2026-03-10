@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-lexend);
+  --font-heading: var(--font-outfit);
+
+  --color-primary: #3355FF;
+  /* Premium Royal Blue/Indigo */
+  --color-primary-dark: #1E3A8A;
+  --color-secondary: #0EA5E9;
+  /* Sky Blue */
+  --color-accent: #8B5CF6;
+  /* Violet */
+  --color-slate-900: #0F172A;
+  --color-slate-800: #1E293B;
+  --color-slate-700: #334155;
+  --color-slate-500: #64748B;
+  --color-slate-400: #94A3B8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #FFFFFF;
+  --foreground: #0F172A;
+  --glass-border: rgba(148, 163, 184, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+
+  /* Spacing & Typography */
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-v-tight: -0.04em;
+  --line-height-tight: 1.1;
+  --line-height-loose: 1.6;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.heading {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #3355FF 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(51, 85, 255, 0.04) 0%, transparent 60%);
+}
+
+.card-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 24px 32px -12px rgba(0, 0, 0, 0.05);
+}
+
+.text-decent {
+  font-size: 0.9375rem;
+  /* 15px - sweet spot between 14 and 16 */
+  line-height: 1.6;
+}
+
+.btn-premium {
+  @apply px-6 py-3 rounded-xl font-bold text-[13px] uppercase tracking-wider transition-all duration-300 active:scale-95;
 }
